@@ -10,7 +10,7 @@ class Configuration:
 	VERBOSE = False
 
 	# products
-	FIELD = '36.007'
+	FIELD = '09.02e'
 	SOURCE_RA = 10.1958012
 	SOURCE_DEC = -21.9258309
 

@@ -381,7 +381,7 @@ class Skopeus:
 		'''
 
 		# read the field list
-		field_path = Configuration.PLOUTON_DIRECTORY + 'fields/comm_fields' + Configuration.TABLE_EXTENSION
+		field_path = Configuration.PLOUTON_DIRECTORY + 'field/comm_fields' + Configuration.TABLE_EXTENSION
 
 		field_file = open(field_path, 'r')
 
@@ -501,7 +501,7 @@ class Skopeus:
 		'''
 
 		# read the field list
-		field_path = Configuration.PLOUTON_DIRECTORY + 'fields/toros_fields' + Configuration.TABLE_EXTENSION
+		field_path = Configuration.PLOUTON_DIRECTORY + 'field/toros_fields' + Configuration.TABLE_EXTENSION
 		field_list = pd.read_csv(field_path, header=0, sep=' ')
 
 		# find the field position

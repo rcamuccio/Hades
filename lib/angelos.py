@@ -8,6 +8,7 @@ import smtplib
 from email.message import EmailMessage
 
 from conf import Configuration
+from lib.boethos import Boethos
 
 class Angelos:
 
@@ -51,8 +52,11 @@ class Angelos:
 		:return - nothing
 		'''
 
-		line_header = '\033[1m[Ἄγγελος | filter_notice]\033[0m : '
-		print(line_header + 'Alert received (' + str(topic) + ')')
+		line_preamble = Boethos.get_line_preamble('library', 'angelos', 'filter_notice')
+		print(line_preamble, 'Alert received (' + str(topic) + ')')
+
+		#line_header = '\033[1m[Ἄγγελος | filter_notice]\033[0m : '
+		#print(line_header + 'Alert received (' + str(topic) + ')')
 
 		if topic == 'gcn.circulars':
 			Angelos.process_gcn_circulars(value, topic, False)

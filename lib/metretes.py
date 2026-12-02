@@ -49,6 +49,8 @@ class Metretes:
 		:r - nothing
 		'''
 
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'align_frame')
+
 		# open the reference frame
 		reference_frame = fits.open(reference_frame_path)
 		reference_frame_header = reference_frame[0].header
@@ -89,6 +91,8 @@ class Metretes:
 		:r correct_data [numpy.ndarray] - the corrected image data array
 		:r correct_header [astropy.io.fits.header] - the corrected image header
 		'''
+
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'correct_pixels')
 
 		# set the array dimensions
 		try:
@@ -138,6 +142,8 @@ class Metretes:
 		:r clean_frame_header [astropy.io.fits.header] - the updated image header
 		'''
 
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'divide_flat')
+
 		# open the flatfield frame
 		flat_frame = fits.open(flat_frame_path)
 		flat_frame_data = flat_frame[0].data
@@ -163,7 +169,7 @@ class Metretes:
 		:r source_table [astropy.io] - the source table
 		'''
 
-		line_preamble = '\t\033[1m[Μετρητής | extract_sources]\033[0m :'
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'extract_sources')
 
 		# extract the sources
 		if not os.path.exists(source_table_path):
@@ -223,7 +229,7 @@ class Metretes:
 		:r master_header [astropy.io.fits.header] - the master dark header
 		'''
 
-		line_preamble = '\t\033[1m[Μετρητής | make_dark]\033[0m :'
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'make_dark')
 
 		# set the master directory
 		master_directory = Configuration.OUTPUT_DIRECTORY + 'dark/' + date + '/'
@@ -357,7 +363,7 @@ class Metretes:
 		:r - nothing
 		'''
 
-		line_preamble = '\t\033[1m[Μετρητής | make_flat]\033[0m :'
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'make_flat')
 
 		# set the flat path
 		flatfield_directory = Configuration.OUTPUT_DIRECTORY + 'flat/' + date + '/'
@@ -512,6 +518,8 @@ class Metretes:
 		:r boxes [photutils.aperture.rectangle.RectangularAperture] - the set of mask boxes
 		'''
 
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'make_mask')
+
 		# generate mask holder
 		frame_shape = frame_data.shape
 		dy = frame_shape[0]
@@ -583,7 +591,7 @@ class Metretes:
 		:r stack_header [astropy.io.fits.header] - the stacked image header
 		'''
 
-		line_preamble = '\t\033[1m[Μετρητής | make_stack]\033[0m :'
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'make_stack')
 
 		# set the stack directory
 		stack_directory = Configuration.OUTPUT_DIRECTORY + 'clean/' + date + '/FIELD_' + field + '/'
@@ -733,6 +741,8 @@ class Metretes:
 		:r bkgsc_sd [float] - the background error (clip) [ADU]
 		'''
 
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'measure_background')
+
 		# clip the sources
 		sigma_clip = SigmaClip(sigma=Configuration.SIGMA_SOURCE)
 		threshold = detect_threshold(frame_data, nsigma=Configuration.SIGMA_BACKGROUND, sigma_clip=sigma_clip)
@@ -767,6 +777,8 @@ class Metretes:
 		:r clip_data [numpy.ndarray] - the clipped image data array
 		:r clip_header [astropy.io.fits.header] - the updated image header
 		'''
+
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'remove_overscan')
 
 		# create the clipped data array
 		clip_data = np.zeros((Skopeus.get_axis_y(), Skopeus.get_axis_x()))
@@ -812,6 +824,8 @@ class Metretes:
 
 		:r - nothing
 		'''
+
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'setup_source_extractor')
 
 		# make the convolution mask file
 		default_conv_path = save_directory + 'default.conv'
@@ -948,6 +962,8 @@ class Metretes:
 		:r - nothing
 		'''
 
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'solve_field')
+
 		# change to the frame directory
 		os.chdir(frame_directory)
 
@@ -1009,6 +1025,8 @@ class Metretes:
 		:r bkgsc_res_sd [float] - the residual error (clip) [ADU]
 		'''
 
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'subtract_background')
+
 		# measure the initial background
 		bkg2d_ini_data, bkg2d_ini_md, bkg2d_ini_sd, bkgsc_ini_mn, bkgsc_ini_md, bkgsc_ini_sd = Metretes.measure_background(raw_frame_data)
 
@@ -1051,6 +1069,8 @@ class Metretes:
 		:r clean_frame_data [numpy.ndarray] - the cleaned image data array
 		:r clean_frame_header [astropy.io.fits.header] - the updated image header
 		'''
+
+		line_preamble = Boethos.get_line_preamble('library', 'metretes', 'subtract_dark')
 
 		# open the master dark frame
 		dark_frame = fits.open(dark_frame_path)

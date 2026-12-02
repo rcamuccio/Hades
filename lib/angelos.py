@@ -16,9 +16,9 @@ class Angelos:
 	def decode_classic_notice(value):
 		'''This function decodes the value of a classic text GCN notice.
 
-		:parameter value [gcn_kafka.Consumer.value] - the notice value
+		:p value [gcn_kafka.Consumer.value] - the notice value
 
-		:return params [dict] - the dictionary of message value parameters
+		:r params [dict] - the dictionary of message value parameters
 		'''
 
 		# split the value into a list
@@ -46,17 +46,14 @@ class Angelos:
 	def filter_notice(value, topic):
 		'''This function redirects an incoming notice to the relevant processing function.
 
-		:parameter value [gcn_kakfa.Consumer.value] - the notice value
-		:parameter topic [gcn_kafka.Consumer.topic] - the notice topic
+		:p value [gcn_kakfa.Consumer.value] - the notice value
+		:p topic [gcn_kafka.Consumer.topic] - the notice topic
 
-		:return - nothing
+		:r - nothing
 		'''
 
 		line_preamble = Boethos.get_line_preamble('library', 'angelos', 'filter_notice')
 		print(line_preamble, 'Alert received (' + str(topic) + ')')
-
-		#line_header = '\033[1m[Ἄγγελος | filter_notice]\033[0m : '
-		#print(line_header + 'Alert received (' + str(topic) + ')')
 
 		if topic == 'gcn.circulars':
 			Angelos.process_gcn_circulars(value, topic, False)
@@ -230,10 +227,10 @@ class Angelos:
 	def get_notice_topics():
 		'''This function reads a file listing available GCN Notice topics and returns them as a list.
 
-		:parameter - nothing
+		:p - nothing
 
-		:return topic_list [list][str] - the list of available notice topics
-		:return num_topics [int] - the number of available notice topics
+		:r topic_list [list][str] - the list of available notice topics
+		:r num_topics [int] - the number of available notice topics
 		'''
 
 		topic_path = Configuration.PLOUTON_DIRECTORY + 'alert/gcn_topics' + Configuration.TABLE_EXTENSION

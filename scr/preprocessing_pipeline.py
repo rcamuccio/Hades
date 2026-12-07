@@ -43,6 +43,9 @@ dates = len(date_list)
 field_ra = float(Skopeus.get_field_position(field)[0])
 field_dec = float(Skopeus.get_field_position(field)[1])
 
+print(line_preamble, 'Processing FIELD', field)
+print(line_preamble, dates, 'dates:', date_list)
+
 # run the main pipeline
 for dte in range(dates):
 
@@ -52,25 +55,21 @@ for dte in range(dates):
 	# set the date extension (e.g. 'yyyy-mm-dd/FIELD_xx.xxx/')
 	date_extension = date + '/FIELD_' + field + '/'
 
-	# set the directories
+	# set the preprocessing directories
 	full_dark_directory = output_dark_directory + date
 	full_flat_directory = output_flat_directory + date
 	full_clean_directory = output_clean_directory + date_extension
+	preprocessing_directories = Boethos.setup_preprocessing(full_clean_directory)
 
-	background_directory = full_clean_directory + 'bkg/'
-	flux_directory = full_clean_directory + 'flx/'
-	histogram_directory = full_clean_directory + 'hst/'
-	image_directory = full_clean_directory + 'img/'
-	photometry_directory = full_clean_directory + 'pht/'
-	table_directory = full_clean_directory + 'tbl/'
-	variable_directory = full_clean_directory + 'var/'
+	# set the master calibration frame paths
+	dark_frame_path = full_dark_directory + '/mdl_' + date + Configuration.DATA_EXTENSION
+	flat_frame_path = full_flat_directory + '/ff_' + date + Configuration.DATA_EXTENSION
 
-	# create the output directories
-	directory_list = [full_dark_directory, full_flat_directory, full_clean_directory, background_directory, flux_directory, histogram_directory, image_directory, photometry_directory, table_directory, variable_directory]
-
-	for dir in directory_list:
-		if not os.path.exists(dir):
-			os.makedirs(dir)
+	# generate a frame table
+	frame_table_path = full_clean_directory + 'stat_FIELD_' + field + '_' + date + Configuration.TABLE_EXTENSION
+	tbl_col = ('frm', 'dte', 'jd', 'tex', 'bmd', 'bsd', 'rmn', 'rmd', 'rsd')
+	tbl_dt = (str, str, float, float, float, float, float, float, float)
+	frame_table = Table(names=tbl_col, dtype=tbl_dt)
 
 	# create the master dark frame (flat exposure)
 	Metretes.make_dark(date, 'flat')
@@ -81,25 +80,12 @@ for dte in range(dates):
 	# create the flatfield frame
 	Metretes.make_flat(date)
 
-	# reduce the light frames
-	
+	# get the raw frames
 	raw_frame_directory = Configuration.INPUT_DIRECTORY + 'raw/' + date + '/FIELD_' + field + '/'
-
 	os.chdir(raw_frame_directory)
 	raw_frame_list = sorted(glob.glob('*' + Configuration.DATA_EXTENSION))
-	
 	raw_frame_number = len(raw_frame_list)
-	frame_idx = 1
-
-	# set the calibration frame paths
-	dark_frame_path = full_dark_directory + '/mdl_' + date + Configuration.DATA_EXTENSION
-	flat_frame_path = full_flat_directory + '/ff_' + date + Configuration.DATA_EXTENSION
-
-	# generate a frame table
-	frame_table_path = full_clean_directory + 'stat_FIELD_' + field + '_' + date + Configuration.TABLE_EXTENSION
-	tbl_col = ('frm', 'dte', 'jd', 'tex', 'bmd', 'bsd', 'rmn', 'rmd', 'rsd')
-	tbl_dt = (str, str, float, float, float, float, float, float, float)
-	frame_table = Table(names=tbl_col, dtype=tbl_dt)
+	frame_idx = 1	
 
 	# set the reference frame for alignment
 	reference_frame = 'cln_' + raw_frame_list[0]
@@ -125,6 +111,8 @@ for dte in range(dates):
 
 		# check if the clean frame exists
 		if not os.path.exists(clean_frame_path):
+
+			print(line_preamble, 'Cleaning frame', raw_frame_name)
 
 			# open the raw frame
 			raw_frame = fits.open(raw_frame_file)
@@ -161,10 +149,10 @@ for dte in range(dates):
 		frame_idx += 1
 
 	# read or save the frame table
-	if os.path.exists(frame_table_path):
-		frame_table = ascii.read(frame_table_path, format=Configuration.TABLE_FORMAT, delimiter='|')
-	else:
+	if not os.path.exists(frame_table_path):
 		ascii.write(frame_table, frame_table_path, format=Configuration.TABLE_FORMAT)
+	else:
+		frame_table = ascii.read(frame_table_path, format=Configuration.TABLE_FORMAT, delimiter='|')
 
 	# create a master stack frame
 	stack_data, stack_header = Metretes.make_stack(date, field, frame_table)

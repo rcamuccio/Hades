@@ -31,6 +31,7 @@ from photutils.utils import circular_footprint
 from reproject import reproject_interp
 
 from conf import Configuration
+from lib.boethos import Boethos
 from lib.grapheus import Grapheus
 from lib.logistes import Logistes
 from lib.skopeus import Skopeus

@@ -93,10 +93,40 @@ class Boethos:
 		return preamble
 
 	@staticmethod
+	def setup_preprocessing(clean_directory):
+
+		line_preamble = Boethos.get_line_preamble('library', 'boethos', 'setup_preprocessing')
+		print(line_preamble, 'Setting up preprocessing')
+
+		directories = {}
+
+		background_directory = clean_directory + 'bkg/'
+		flux_directory = clean_directory + 'flx/'
+		histogram_directory = clean_directory + 'hst/'
+		image_directory = clean_directory + 'img/'
+		photometry_directory = clean_directory + 'pht/'
+		table_directory = clean_directory + 'tbl/'
+		variable_directory = clean_directory + 'var/'
+
+		directories['background'] = background_directory
+		directories['flux'] = flux_directory
+		directories['histogram'] = histogram_directory
+		directories['image'] = image_directory
+		directories['photometry'] = photometry_directory
+		directories['table'] = table_directory
+		directories['variable'] = variable_directory
+
+		directory_list = [background_directory, flux_directory, histogram_directory, image_directory, photometry_directory, table_directory, variable_directory]
+
+		Boethos.create_directories(directory_list)
+
+		return directories
+
+	@staticmethod
 	def setup_plouton():
 
-		preamble = Boethos.get_line_preamble('library', 'boethos', 'setup_plouton')
-		print(preamble, 'Setting up Πλούτων')
+		line_preamble = Boethos.get_line_preamble('library', 'boethos', 'setup_plouton')
+		print(line_preamble, 'Setting up Πλούτων')
 
 		directories = {}
 		plouton_directory = Configuration.PLOUTON_DIRECTORY
@@ -116,3 +146,5 @@ class Boethos:
 		directory_list = [alert_directory, camera_directory, catalog_directory, field_directory, skymap_directory]
 
 		Boethos.create_directories(directory_list)
+
+		return directories
